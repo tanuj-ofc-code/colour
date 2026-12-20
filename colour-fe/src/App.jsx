@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 
 // Change this URL if your Spring Boot backend runs on a different port or path
-const API_BASE_URL = 'http://localhost:8080/api/colors';
+const API_BASE_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:8080'}/api/colors`;
 
 // Helper function to check if a color is light or dark for readable text contrast
 const isLightColor = (hex) => {
@@ -57,14 +57,14 @@ export default function App() {
       }
 
       const data = await response.json();
-      
+
       // Normalize data to ensure both `hex` and `hexCode` backend field naming work seamlessly
       const normalizedColors = Array.isArray(data)
         ? data.map((item) => ({
-            id: item.id,
-            name: item.name || 'Unnamed Color',
-            hex: item.hex || item.hexCode || item.colorCode || '#000000',
-          }))
+          id: item.id,
+          name: item.name || 'Unnamed Color',
+          hex: item.hex || item.hexCode || item.colorCode || '#000000',
+        }))
         : [];
 
       setColors(normalizedColors);
@@ -246,7 +246,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 p-4 sm:p-6 lg:p-10">
       <div className="max-w-6xl mx-auto space-y-8">
-        
+
         {/* Header Section */}
         <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-slate-200">
           <div>
@@ -285,11 +285,10 @@ export default function App() {
         {/* Toast Notification */}
         {notification && (
           <div
-            className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border transition-all transform animate-bounce ${
-              notification.type === 'error'
+            className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border transition-all transform animate-bounce ${notification.type === 'error'
                 ? 'bg-rose-50 border-rose-200 text-rose-800'
                 : 'bg-emerald-50 border-emerald-200 text-emerald-800'
-            }`}
+              }`}
           >
             <span className="text-lg">
               {notification.type === 'error' ? '⚠️' : '✅'}
@@ -321,7 +320,7 @@ export default function App() {
 
         {/* Main Grid: Form on the Left, List on the Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* Left Column: Color Form */}
           <section className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sticky top-6">
             <div className="flex items-center justify-between mb-5">
@@ -453,11 +452,10 @@ export default function App() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className={`flex-1 flex justify-center items-center py-2.5 px-4 rounded-xl text-sm font-semibold text-white shadow-sm transition ${
-                    editingId
+                  className={`flex-1 flex justify-center items-center py-2.5 px-4 rounded-xl text-sm font-semibold text-white shadow-sm transition ${editingId
                       ? 'bg-amber-600 hover:bg-amber-700 focus:ring-amber-500'
                       : 'bg-indigo-600 hover:bg-indigo-700 focus:ring-indigo-500'
-                  } focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50`}
+                    } focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50`}
                 >
                   {submitting ? (
                     <span className="inline-flex items-center gap-2">
@@ -504,7 +502,7 @@ export default function App() {
 
           {/* Right Column: Color List Display */}
           <section className="lg:col-span-7 space-y-4">
-            
+
             {/* Search and Count Bar */}
             <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3">
               <svg
@@ -563,11 +561,10 @@ export default function App() {
                   return (
                     <div
                       key={color.id}
-                      className={`group bg-white rounded-2xl border p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between ${
-                        isCurrentEditing
+                      className={`group bg-white rounded-2xl border p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between ${isCurrentEditing
                           ? 'border-indigo-500 ring-2 ring-indigo-100'
                           : 'border-slate-200 hover:border-slate-300'
-                      }`}
+                        }`}
                     >
                       {/* Top Row: UI Swatch Box + Info */}
                       <div className="flex items-center gap-3.5">
